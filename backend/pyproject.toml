@@ -1,0 +1,17 @@
+[project]
+name = "rag-knowledge-assistant"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# B008: FastAPI's File(...) defaults. B905: bigram zips (zip(t, t[1:])) are intentionally unequal-length.
+ignore = ["B008", "B905"]

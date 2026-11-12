@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+backend/eval/report.json
+
+# Node
+node_modules/
+dist/
+
+# Env / editors
+.env
+.claude/
+.vscode/
+.idea/
+.DS_Store

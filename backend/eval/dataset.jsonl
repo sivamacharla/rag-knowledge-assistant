@@ -1,0 +1,21 @@
+{"id": "pto-annual", "question": "How many days of paid time off do full-time employees accrue each year?", "expected_source": "time_off_policy.md", "answer_contains": ["20 days"]}
+{"id": "pto-carryover", "question": "How many unused PTO days can be carried over into the next year?", "expected_source": "time_off_policy.md", "answer_contains": ["5"]}
+{"id": "pto-notice", "question": "How much notice is needed for a time off request longer than three days?", "expected_source": "time_off_policy.md", "answer_contains": ["three weeks"]}
+{"id": "sick-note", "question": "When is a doctor's note required for sick leave?", "expected_source": "time_off_policy.md", "answer_contains": ["three consecutive"]}
+{"id": "parental-leave", "question": "How many weeks of paid parental leave are eligible employees given?", "expected_source": "time_off_policy.md", "answer_contains": ["16 weeks"]}
+{"id": "expense-deadline", "question": "Within how many days must expense reports be submitted?", "expected_source": "expense_policy.md", "answer_contains": ["30 days"]}
+{"id": "hotel-limit", "question": "What is the hotel reimbursement limit per night in major cities?", "expected_source": "expense_policy.md", "answer_contains": ["250"]}
+{"id": "meal-allowance", "question": "What is the daily meal allowance during business travel?", "expected_source": "expense_policy.md", "answer_contains": ["75"]}
+{"id": "home-office", "question": "How much is the home office stipend for new employees?", "expected_source": "expense_policy.md", "answer_contains": ["500"]}
+{"id": "premium-economy", "question": "When is premium economy allowed for flights?", "expected_source": "expense_policy.md", "answer_contains": ["six hours"]}
+{"id": "password-length", "question": "What is the minimum password length?", "expected_source": "security_policy.md", "answer_contains": ["14"]}
+{"id": "lost-device", "question": "How quickly must a lost or stolen laptop be reported?", "expected_source": "security_policy.md", "answer_contains": ["1 hour"]}
+{"id": "customer-data", "question": "How is customer personal data classified?", "expected_source": "security_policy.md", "answer_contains": ["restricted"]}
+{"id": "access-review", "question": "How often do managers review production access?", "expected_source": "security_policy.md", "answer_contains": ["quarter"]}
+{"id": "sev1-ack", "question": "How quickly must the on-call engineer acknowledge a SEV1 page?", "expected_source": "engineering_oncall.md", "answer_contains": ["15 minutes"]}
+{"id": "escalation", "question": "What happens if the primary on-call engineer does not acknowledge a page?", "expected_source": "engineering_oncall.md", "answer_contains": ["secondary"]}
+{"id": "postmortem-due", "question": "When is the postmortem document due after a SEV2 incident?", "expected_source": "engineering_oncall.md", "answer_contains": ["5 business days"]}
+{"id": "oncall-stipend", "question": "What is the on-call stipend per week?", "expected_source": "engineering_oncall.md", "answer_contains": ["400"]}
+{"id": "unanswerable-401k", "question": "What is the 401k matching percentage?", "expected_source": null, "answer_contains": []}
+{"id": "unanswerable-ceo", "question": "Who is the CEO of Lumen Ridge Software?", "expected_source": null, "answer_contains": []}
+{"id": "unanswerable-gym", "question": "Is there a gym membership benefit?", "expected_source": null, "answer_contains": []}
