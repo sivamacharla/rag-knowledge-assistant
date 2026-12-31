@@ -1,6 +1,9 @@
 import { FormEvent, Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { api, DocumentInfo, Grounding, Health, Source, streamQuery } from "./api";
 
+/** Set when the public demo is built (demo/Dockerfile): documents are read-only there. */
+const PUBLIC_DEMO = import.meta.env.VITE_PUBLIC_DEMO === "true";
+
 interface Turn {
   id: number;
   question: string;
@@ -100,6 +103,25 @@ function TurnView({ turn }: { turn: Turn }) {
   );
 }
 
+/** Says what is really running, from the server's own health report. */
+function DemoNote({ health }: { health: Health | null }) {
+  return (
+    <div className="demo-note">
+      <p><strong>Public demo.</strong> The company and its documents are fictional. Uploads are off, and nothing you type is kept after a restart.</p>
+      {health && (
+        <dl>
+          <dt>Answers</dt>
+          <dd>{health.mode === "openai" ? "Written by an OpenAI model" : "No language model. Sentences are copied from the sources by code."}</dd>
+          <dt>Search</dt>
+          <dd>{health.embedder} vectors and keyword search, then the {health.reranker} reranker</dd>
+          <dt>Storage</dt>
+          <dd>{health.store}, {health.cache} cache, {health.chunks} passages</dd>
+        </dl>
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   const [health, setHealth] = useState<Health | null>(null);
   const [documents, setDocuments] = useState<DocumentInfo[]>([]);
@@ -196,20 +218,26 @@ export default function App() {
             <span className="badge neutral">{health.cache} cache</span>
           </div>
         )}
-        <label className="upload">
-          <input type="file" multiple accept=".pdf,.md,.markdown,.txt" onChange={(e) => onUpload(e.target.files)} />
-          <span>Upload PDF / Markdown / text</span>
-        </label>
+        {PUBLIC_DEMO ? (
+          <DemoNote health={health} />
+        ) : (
+          <label className="upload">
+            <input type="file" multiple accept=".pdf,.md,.markdown,.txt" onChange={(e) => onUpload(e.target.files)} />
+            <span>Upload PDF / Markdown / text</span>
+          </label>
+        )}
         {notice && <p className="notice">{notice}</p>}
         <h2>Documents ({documents.length})</h2>
         <ul className="docs">
           {documents.map((d) => (
             <li key={d.doc_id}>
               <div>
-                <div className="doc-title">{d.title}</div>
+                <div className="doc-title">
+                  {PUBLIC_DEMO ? <a href={`/documents/${encodeURIComponent(d.source)}`} target="_blank" rel="noreferrer">{d.title}</a> : d.title}
+                </div>
                 <div className="doc-meta">{d.source} · {d.chunk_count} chunks</div>
               </div>
-              <button className="icon" onClick={() => onDelete(d)} aria-label={`Delete ${d.source}`}>×</button>
+              {!PUBLIC_DEMO && <button className="icon" onClick={() => onDelete(d)} aria-label={`Delete ${d.source}`}>×</button>}
             </li>
           ))}
         </ul>
